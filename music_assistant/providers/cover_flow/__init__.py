@@ -45,7 +45,7 @@ class CoverFlowConfig(DataClassDictMixin):
     standby_enabled: bool = True
     standby_delay_seconds: int = 15
     ambient_glow_enabled: bool = True
-    reflection_intensity: int = 48
+    reflection_intensity: int = 20
 
 
 async def setup(
@@ -117,7 +117,7 @@ class CoverFlowPlugin(PluginProvider):
             ConfigEntry(
                 key=CONF_REFLECTION_INTENSITY,
                 type=ConfigEntryType.INTEGER,
-                default_value=48,
+                default_value=20,
                 range=(0, 100),
             ),
         )
@@ -154,6 +154,6 @@ class CoverFlowPlugin(PluginProvider):
                 "bool", self.config.get_value(CONF_AMBIENT_GLOW_ENABLED, True)
             ),
             reflection_intensity=cast(
-                "int", self.config.get_value(CONF_REFLECTION_INTENSITY, 48)
+                "int", self.config.get_value(CONF_REFLECTION_INTENSITY, 20)
             ),
         )
