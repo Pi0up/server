@@ -88,7 +88,6 @@ class CoverFlowPlugin(PluginProvider):
                     ConfigValueOption("auto"),
                     ConfigValueOption("vinyl"),
                     ConfigValueOption("cd"),
-                    ConfigValueOption("off"),
                 ],
             ),
             ConfigEntry(

@@ -10,8 +10,7 @@
       "options": {
         "auto": "Auto (detect Vinyl vs CD)",
         "vinyl": "Vinyl",
-        "cd": "Compact Disc (CD)",
-        "off": "Disabled"
+        "cd": "Compact Disc (CD)"
       }
     },
     "disc_spin_style": {
