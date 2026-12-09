@@ -1,5 +1,9 @@
 {
   "config_entries": {
+    "show_disc": {
+      "label": "Show Playing Disc",
+      "description": "Slide out the spinning Vinyl or Compact Disc beside the active playing album sleeve."
+    },
     "disc_mode": {
       "label": "Default Playing Disc Format",
       "description": "Default disc displayed emerging from the active album sleeve. Auto detects Vinyl vs CD from album metadata.",

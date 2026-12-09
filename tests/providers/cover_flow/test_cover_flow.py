@@ -12,6 +12,7 @@ from music_assistant.providers.cover_flow import (
     CONF_DISC_MODE,
     CONF_DISC_SPIN_STYLE,
     CONF_REFLECTION_INTENSITY,
+    CONF_SHOW_DISC,
     CONF_STANDBY_DELAY_SECONDS,
     CONF_STANDBY_ENABLED,
     CONF_USE_DISCART,
@@ -49,6 +50,7 @@ async def test_setup_registers_and_unregisters_config_command() -> None:
 
     config = _make_mock_config(
         {
+            CONF_SHOW_DISC: False,
             CONF_DISC_MODE: "cd",
             CONF_DISC_SPIN_STYLE: "realistic",
             CONF_USE_DISCART: False,
@@ -65,6 +67,7 @@ async def test_setup_registers_and_unregisters_config_command() -> None:
     entries = await provider.get_config_entries()
     keys = {entry.key for entry in entries}
     assert keys == {
+        CONF_SHOW_DISC,
         CONF_DISC_MODE,
         CONF_DISC_SPIN_STYLE,
         CONF_USE_DISCART,
@@ -83,6 +86,7 @@ async def test_setup_registers_and_unregisters_config_command() -> None:
 
     result = await provider.get_cover_flow_config()
     assert result == CoverFlowConfig(
+        show_disc=False,
         disc_mode="cd",
         disc_spin_style="realistic",
         use_discart=False,

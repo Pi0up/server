@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from music_assistant.models import ProviderInstanceType
 
 # Configuration keys
+CONF_SHOW_DISC = "show_disc"
 CONF_DISC_MODE = "disc_mode"
 CONF_DISC_SPIN_STYLE = "disc_spin_style"
 CONF_USE_DISCART = "use_discart"
@@ -39,8 +40,9 @@ SUPPORTED_FEATURES: set[ProviderFeature] = set()
 class CoverFlowConfig(DataClassDictMixin):
     """Server-level default configuration returned by the ``cover_flow/config`` API command."""
 
+    show_disc: bool = True
     disc_mode: str = "auto"
-    disc_spin_style: str = "calm"
+    disc_spin_style: str = "realistic"
     use_discart: bool = True
     standby_enabled: bool = True
     standby_delay_seconds: int = 15
@@ -73,9 +75,15 @@ class CoverFlowPlugin(PluginProvider):
         """Return config entries for server-wide Cover Flow defaults."""
         return (
             ConfigEntry(
+                key=CONF_SHOW_DISC,
+                type=ConfigEntryType.BOOLEAN,
+                default_value=True,
+            ),
+            ConfigEntry(
                 key=CONF_DISC_MODE,
                 type=ConfigEntryType.STRING,
                 default_value="auto",
+                depends_on=CONF_SHOW_DISC,
                 options=[
                     ConfigValueOption("auto"),
                     ConfigValueOption("vinyl"),
@@ -86,7 +94,8 @@ class CoverFlowPlugin(PluginProvider):
             ConfigEntry(
                 key=CONF_DISC_SPIN_STYLE,
                 type=ConfigEntryType.STRING,
-                default_value="calm",
+                default_value="realistic",
+                depends_on=CONF_SHOW_DISC,
                 options=[
                     ConfigValueOption("calm"),
                     ConfigValueOption("realistic"),
@@ -96,6 +105,7 @@ class CoverFlowPlugin(PluginProvider):
                 key=CONF_USE_DISCART,
                 type=ConfigEntryType.BOOLEAN,
                 default_value=True,
+                depends_on=CONF_SHOW_DISC,
             ),
             ConfigEntry(
                 key=CONF_STANDBY_ENABLED,
@@ -143,8 +153,9 @@ class CoverFlowPlugin(PluginProvider):
     async def get_cover_flow_config(self) -> CoverFlowConfig:
         """Return server-level default settings for the Cover Flow frontend view."""
         return CoverFlowConfig(
+            show_disc=cast("bool", self.config.get_value(CONF_SHOW_DISC, True)),
             disc_mode=cast("str", self.config.get_value(CONF_DISC_MODE, "auto")),
-            disc_spin_style=cast("str", self.config.get_value(CONF_DISC_SPIN_STYLE, "calm")),
+            disc_spin_style=cast("str", self.config.get_value(CONF_DISC_SPIN_STYLE, "realistic")),
             use_discart=cast("bool", self.config.get_value(CONF_USE_DISCART, True)),
             standby_enabled=cast("bool", self.config.get_value(CONF_STANDBY_ENABLED, True)),
             standby_delay_seconds=cast(
