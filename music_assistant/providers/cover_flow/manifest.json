@@ -1,0 +1,14 @@
+{
+  "type": "plugin",
+  "stage": "experimental",
+  "domain": "cover_flow",
+  "name": "Cover Flow",
+  "description": "Immersive WebGL 3D Cover Flow album browser with spinning Vinyl and CD discs, dynamic ambient lighting, and cinema standby mode.",
+  "codeowners": ["@Pi0up"],
+  "provides": ["visualizer"],
+  "requirements": [],
+  "documentation": "https://github.com/Pi0up/ma-cover-flow",
+  "multi_instance": false,
+  "builtin": false,
+  "icon": "album"
+}

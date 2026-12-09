@@ -1,0 +1,45 @@
+{
+  "config_entries": {
+    "disc_mode": {
+      "label": "Default Playing Disc Format",
+      "description": "Default disc displayed emerging from the active album sleeve. Auto detects Vinyl vs CD from album metadata.",
+      "options": {
+        "auto": "Auto (detect Vinyl vs CD)",
+        "vinyl": "Vinyl",
+        "cd": "Compact Disc (CD)",
+        "off": "Disabled"
+      }
+    },
+    "disc_spin_style": {
+      "label": "Default Disc Rotation Style",
+      "description": "Choose between calm ambient rotation or realistic 33⅓ RPM vinyl and high-speed motion-blurred CD rotation.",
+      "options": {
+        "calm": "Calm",
+        "realistic": "Realistic"
+      }
+    },
+    "use_discart": {
+      "label": "Use Disc Art When Available",
+      "description": "Apply Music Assistant DISCART imagery to the CD face or Vinyl center label when available."
+    },
+    "standby_enabled": {
+      "label": "Enable Ambient Standby by Default",
+      "description": "Automatically hide controls after inactivity to spotlight the active cover and currently playing track."
+    },
+    "standby_delay_seconds": {
+      "label": "Default Standby Idle Delay (seconds)",
+      "description": "Seconds of inactivity before entering cinema standby mode (users can override this in Cover Flow settings)."
+    },
+    "ambient_glow_enabled": {
+      "label": "Enable Dynamic Ambient Glow",
+      "description": "Tint the stage backdrop smoothly from the dominant color of the active album cover."
+    },
+    "reflection_intensity": {
+      "label": "Default Floor Reflection Intensity (%)",
+      "description": "Default strength of the blurred mirrored floor reflection beneath album covers and discs."
+    }
+  },
+  "manifest": {
+    "description": "Immersive WebGL 3D Cover Flow album browser with spinning Vinyl and CD discs, dynamic ambient lighting, and cinema standby mode."
+  }
+}
